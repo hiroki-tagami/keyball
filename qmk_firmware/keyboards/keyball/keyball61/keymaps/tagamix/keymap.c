@@ -24,11 +24,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 void pointing_device_init_user(void) {
     set_auto_mouse_enable(true);
 }
-#endif
 
 bool is_mouse_record_kb(uint16_t keycode, keyrecord_t* record) {
     switch(keycode) {
         case SCRL_MO:
+        case SCRL_TO:
             return true;
         default:
             return false;
@@ -36,6 +36,34 @@ bool is_mouse_record_kb(uint16_t keycode, keyrecord_t* record) {
     return  is_mouse_record_user(keycode, record);
 }
 
+#endif
+
+
+
+#ifdef RGB_MATRIX_ENABLE
+
+#define LAYOUT_right_ball( \
+　　　　　　　24, 19, 14,  9,  5,  1,            66, 62, 58, 54, 49, 44, \
+   　25, 20, 15, 10,  6,  2,            67, 63, 59, 55, 50, 45, \
+　　　　　　　26, 21, 16, 11,  7,  3,            68, 64, 60, 56, 51, 46, \
+　　　　　　　27, 22, 17, 12,  8,  4,  0,    70, 69, 65, 61, 57, 52, 47, \
+　　　　　　　28, 23, 18, 13, 34, 35, 36,    37, 38, 　　　　　　　　　　　　　　　　　　　　　　 53, 48　　\ 
+　　　　　　　// {29, 30, 31 ,32, 33,               39, 40, 41, 42, 43}  //underglows 
+    ) \
+    { \
+        {  24, 19,     14, NO_LED,      9,      5,  1, NO_LED }, \
+        {  25, 20,     15, NO_LED,     10,      6,  2, NO_LED }, \
+        {  26, 21,     16, NO_LED,     11,      7,  3, NO_LED }, \
+        {  27, 22,     17, NO_LED,     12,      8,  4,      0 }, \
+        {  28, 23,     18, NO_LED,     13,     34, 35,     36 }, \
+        {  44, 49,     54, NO_LED,     58,     62, 66, NO_LED }, \
+        {  45, 50,     55, NO_LED,     59,     63, 67, NO_LED }, \
+        {  46, 51,     56, NO_LED,     60,     64, 68, NO_LED }, \
+        {  47, 52,     57, NO_LED,     61,     65, 69,     70 }, \
+        {  48, 53, NO_LED, NO_LED, NO_LED, NO_LED, 38,     37 } \
+    }
+
+#endif
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_universal(
@@ -69,8 +97,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     _______  , _______  , SCRL_DVD , SCRL_DVI , SCRL_MO  , SCRL_TO  , EE_CLR  ,            EE_CLR  , KC_HOME  , KC_PGDN  , KC_PGUP  , KC_END   , _______  , _______  ,
     QK_BOOT    , _______  , KC_LEFT  , KC_DOWN  , KC_UP    , KC_RGHT  , _______  ,            _______  , KC_BSPC  , _______  , _______  , _______  , _______  , QK_BOOT
   ),
+
+  [4] = LAYOUT_universal(
+    RGB_TOG  , _______  , _______  , _______  , _______  , _______  ,                                  RGB_M_P  , RGB_M_B  , RGB_M_R  , RGB_M_SW , RGB_M_SN , RGB_M_K  ,
+    RGB_MOD  , RGB_HUI  , RGB_SAI  , RGB_VAI  , _______  , _______  ,                                  RGB_M_X  , RGB_M_G  , RGB_M_T  , RGB_M_TW , _______  , _______  ,
+    RGB_RMOD , RGB_HUD  , RGB_SAD  , RGB_VAD  , _______  , _______  ,                                  CPI_D1K  , CPI_D100 , CPI_I100 , CPI_I1K  , KBC_SAVE , KBC_RST  ,
+    _______  , _______  , SCRL_DVD , SCRL_DVI , SCRL_MO  , SCRL_TO  , EE_CLR  ,            EE_CLR  , KC_HOME  , KC_PGDN  , KC_PGUP  , KC_END   , _______  , _______  ,
+    QK_BOOT    , _______  , KC_LEFT  , KC_DOWN  , KC_UP    , KC_RGHT  , _______  ,            _______  , KC_BSPC  , _______  , _______  , _______  , _______  , QK_BOOT
+  ),
 };
-// clang-format on
+// clang-format onj
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     // Auto enable scroll mode when the highest layer is 3
@@ -93,7 +129,6 @@ void oledkit_render_info_user(void) {
     keyball_oled_render_keyinfo();
     keyball_oled_render_ballinfo();
     keyball_oled_render_layerinfo();
-    oled_set_cursor(4, 10);
     oled_write_type_count();
 }
 

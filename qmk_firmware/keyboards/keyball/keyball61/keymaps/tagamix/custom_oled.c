@@ -39,6 +39,7 @@ void oled_write_2digit(unsigned int digit) {
     oled_write(buf, false);
 }
 
+/*
 void oled_write_uptime(void) {
     static uint32_t uptime_s;
     uptime_s = timer_read32() / 1000;
@@ -53,13 +54,14 @@ void oled_write_uptime(void) {
     oled_write_2digit(uptime_s % 60);
     oled_write_char('\n', false);
 }
+*/
 
 // カスタム内容表示
 void keyball_oled_render_mysub(void) {
     //oled_set_cursor(0, 0);
     oled_write_P(PSTR("Keymap:"), false);
     oled_write_ln_P(PSTR(QMK_KEYMAP), false);
-    oled_write_uptime();
+    //oled_write_uptime();
     //oled_write_type_count();
     //oled_write_P(PSTR("Ref:"), false);
     oled_write_P(PSTR(QMK_BUILDDATE), false);
